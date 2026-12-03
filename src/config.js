@@ -41,7 +41,8 @@ export const config = {
   },
   gemini: {
     apiKey: required('GEMINI_API_KEY'),
-    baseUrl: trimSlash(env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com'),
+    // Always direct: the worker runs outside Russia, so no proxy. GEMINI_BASE_URL is ignored on purpose.
+    baseUrl: 'https://generativelanguage.googleapis.com',
     model: env.GEMINI_MODEL || 'gemini-3.5-flash',
     retryModel: env.GEMINI_RETRY_MODEL || 'gemini-3.1-pro-preview',
   },

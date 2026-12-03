@@ -29,6 +29,7 @@
 - После успешной повторной обработки ярлык ошибки снимается. В n8n у письма оставался «ошибка Bitrix» рядом с «готово».
 - Удалённое письмо в очереди больше не останавливает её обработку.
 - Ключи хранятся в переменных окружения. Ключ Gemini передаётся в заголовке, а не в URL.
+- Gemini вызывается напрямую (`generativelanguage.googleapis.com`), без прокси. Переменная `GEMINI_BASE_URL` больше не поддерживается: если она задана, воркер пишет предупреждение в лог и игнорирует её.
 - При старте проверяется доступ ко всему, включая Bitrix. Если что-то обязательное недоступно, воркер не трогает почту и завершается с понятной ошибкой.
 
 ## Подготовка (один раз)
@@ -140,7 +141,6 @@ location /rest/ { proxy_pass https://b24-xxxxxx.bitrix24.ru; proxy_set_header Ho
 | `GMAIL_QUERY` | | `-in:sent -in:draft -in:chats` | Какие письма считаются входящими |
 | `LABEL_OK`, `LABEL_NO_QUOTE`, `LABEL_BITRIX_ERROR`, `LABEL_AI_ERROR` | | ID из n8n | Ярлыки результата |
 | `GEMINI_API_KEY` | да | | |
-| `GEMINI_BASE_URL` | | `https://generativelanguage.googleapis.com` | Прокси на Cloudflare вне РФ не нужен |
 | `GEMINI_MODEL` | | `gemini-3.5-flash` | Первая попытка |
 | `GEMINI_RETRY_MODEL` | | `gemini-3.1-pro-preview` | Повторная обработка |
 | `OPENAI_API_KEY` | | | Запасная модель при повторе |

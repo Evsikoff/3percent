@@ -34,6 +34,9 @@ function checks() {
     [`Gemini retry model ${config.gemini.retryModel}`, () => geminiModel(config.gemini.retryModel).then(() => 'available'), false],
     ['Bitrix webhook', () => bitrix.checkAccess().then(() => 'reachable'), true],
   ];
+  if (process.env.GEMINI_BASE_URL) {
+    log.warn('GEMINI_BASE_URL is set but ignored: Gemini is called directly at generativelanguage.googleapis.com');
+  }
   if (config.openai.apiKey) {
     list.push([`OpenAI model ${config.openai.model}`, () => openaiModel(config.openai.model).then(() => 'available'), false]);
   } else {
